@@ -4,6 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>현선영(49세), 개인회생 인가 한 달 차의 기록 | 이룸법률사무소</title>
+  <meta name="description" content="모르는 번호가 울릴 때마다 심장이 철렁하던 날들. 현선영(49세)의 개인회생 인가 한 달 차 기록과 비공개 상담 안내." />
+
+  <!-- URL 공유 미리보기 (Open Graph & Twitter Card) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이룸법률사무소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="현선영(49세), 개인회생 인가 한 달 차의 기록 | 이룸법률사무소" />
+  <meta property="og:description" content="모르는 번호가 울릴 때마다 심장이 철렁하던 날들. 비공개로 가능 여부를 확인해 보세요." />
+  <meta property="og:image" content="1.webp" />
+  <meta property="og:image:secure_url" content="1.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="현선영 49세 개인회생 한 달 차 기록 배경 이미지" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="현선영(49세), 개인회생 인가 한 달 차의 기록 | 이룸법률사무소" />
+  <meta name="twitter:description" content="모르는 번호가 울릴 때마다 심장이 철렁하던 날들. 비공개로 가능 여부를 확인해 보세요." />
+  <meta name="twitter:image" content="1.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,7 +114,16 @@
 
     @keyframes softFilmBreath { 0%, 100% { opacity: 1; } 50% { opacity: 0.84; } }
 
-    .meta-tag { font-size: 13.5px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.85); margin-bottom: 18px; }
+    .meta-tag-large {
+      font-family: var(--font-serif);
+      font-size: clamp(23px, 6.2vw, 30px);
+      line-height: 1.5;
+      font-weight: 600;
+      color: #ffdbb8;
+      margin-bottom: 36px;
+      text-shadow: 0 3px 20px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.6);
+      word-break: keep-all;
+    }
     .serif-title { font-family: var(--font-serif); font-size: clamp(24px, 6.4vw, 32px); line-height: 1.58; font-weight: 600; word-break: keep-all; }
     .float-text { font-family: var(--font-serif); font-size: clamp(19.5px, 5.2vw, 25px); line-height: 1.85; word-break: keep-all; }
     .float-text .accent { color: #ffdbb8; font-weight: 600; }
@@ -214,7 +241,10 @@
     <div class="story-track">
       <div class="step hero-step visible">
         <div class="disperse-target">
-          <p class="meta-tag">현선영 (49세) · 개인회생 인가 한 달 차</p>
+          <p class="meta-tag-large">
+            현선영 49세,<br />
+            개인회생 한 달 차
+          </p>
           <h1 class="serif-title">모르는 번호가 울릴 때마다<br />심장이 철렁하던 날들</h1>
         </div>
         <div class="scroll-hint">천천히 아래로 내려보세요 ↓</div>
@@ -334,7 +364,7 @@
             <span>카카오톡으로 먼저 문의하기 (전화 대신 카톡 안내 희망)</span>
           </label>
 
-          <button type="submit" id="submitBtn" class="submit-btn">조용히 가능 여부만 여쭤보기</button>
+          <button type="submit" id="submitBtn" class="submit-btn">조용히 가능 여부만 문의하기</button>
           <div class="form-status" id="formStatus" role="status"></div>
 
           <p class="privacy-note">
@@ -377,7 +407,7 @@
             <div class="accordion-inner-bg" aria-hidden="true"></div>
             <div class="accordion-body">
               <div class="office-meta">
-                <div><strong>위치:</strong> 부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)</div>
+                <div><strong>위치:</strong> 거제동 법원 바로 앞</div>
                 <div><strong>대표:</strong> 장혜승 대표변호사</div>
                 <div><strong>연락처:</strong> <a href="tel:1533-0560" class="phone-track-link">1533-0560</a> (비공개 상담 접수)</div>
                 <div><strong>실적:</strong> 법원 앞 10년 이상 운영 · 누적 회생 진행 1,100건 이상</div>
@@ -403,7 +433,7 @@
         </div>
       </div>
 
-      <a href="#consult-form" class="bottom-cta-btn">조용히 가능 여부만 여쭤보기</a>
+      <a href="#consult-form" class="bottom-cta-btn">조용히 가능 여부만 문의하기</a>
 
       <div class="footer-brand">
         <strong>이룸법률사무소</strong> · 대표변호사 장혜승 · <a href="tel:1533-0560" class="phone-track-link">1533-0560</a><br />
@@ -414,6 +444,35 @@
   </section>
 
   <script>
+    // URL 공유 미리보기용 og:image / og:url 절대경로 동기화
+    (function syncShareMeta() {
+      const canonicalUrl = window.location.origin + window.location.pathname;
+      const absImageUrl = new URL("1.webp", window.location.href).href;
+
+      function ensureMeta(attr, key, content) {
+        let el = document.querySelector(`meta[${attr}="${key}"]`);
+        if (!el) {
+          el = document.createElement("meta");
+          el.setAttribute(attr, key);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", content);
+      }
+
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (!canonicalLink) {
+        canonicalLink = document.createElement("link");
+        canonicalLink.setAttribute("rel", "canonical");
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute("href", canonicalUrl);
+
+      ensureMeta("property", "og:url", canonicalUrl);
+      ensureMeta("property", "og:image", absImageUrl);
+      ensureMeta("property", "og:image:secure_url", absImageUrl);
+      ensureMeta("name", "twitter:image", absImageUrl);
+    })();
+
     // UTM & fbclid 수집 + 전화 클릭 이벤트
     (function captureTrackingParams() {
       const params = new URLSearchParams(window.location.search);
@@ -564,7 +623,7 @@
         formStatus.textContent = "네트워크 연결을 확인한 뒤 다시 시도해 주세요.";
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "조용히 가능 여부만 여쭤보기";
+        submitBtn.textContent = "조용히 가능 여부만 문의하기";
       }
     });
   </script>
