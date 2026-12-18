@@ -163,65 +163,28 @@
     }
     .privacy-note { margin-top: 14px; text-align: center; font-size: 12.5px; line-height: 1.55; color: #6b7482; }
 
-    /* 실제 후기 옅보기 캐러셀 (비율 통일) */
-    .review-box {
+    /* 당근 인증 세로 스택 영역 */
+    .trust-card {
       background: #ffffff;
       border: 1px solid #e4ded4;
       border-radius: 18px;
-      padding: 18px 16px 16px;
-      margin-bottom: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
     }
-    .review-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .review-head strong { font-family: var(--font-serif); font-size: 15px; color: var(--point-navy); }
-    .review-head span { font-size: 12px; color: #7a8390; white-space: nowrap; }
-    .review-sub { font-size: 12.5px; color: #626b77; margin-bottom: 12px; }
-    .review-track {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-    }
-    .review-track::-webkit-scrollbar { display: none; }
-    .review-slide {
-      flex: 0 0 84%;
-      scroll-snap-align: center;
+    .trust-head { margin-bottom: 12px; }
+    .trust-head strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--point-navy); margin-bottom: 4px; }
+    .trust-head p { font-size: 12.5px; color: #5b6470; line-height: 1.5; }
+    .trust-stack { display: flex; flex-direction: column; gap: 10px; }
+    .trust-shot {
+      width: 100%;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid #ece7df;
       background: #faf9f7;
-      display: flex;
-      flex-direction: column;
     }
-    .review-frame {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-      background: #f2efe9;
-    }
-    .review-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-    .review-caption {
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #3f4854;
-      font-weight: 500;
-      border-top: 1px solid #ece7df;
-    }
+    .trust-shot img { display: block; width: 100%; height: auto; }
 
-    /* 히든박스 + 모바일 안정화 4.webp 배경 */
+    /* 히든박스 (위치·연락처·이력 선행 + 특화 서비스) */
     .accordion-container { margin-top: 12px; border: 1px solid #e1dbd2; border-radius: 16px; overflow: hidden; background: #ffffff; }
     .accordion-trigger {
       width: 100%; padding: 16px 20px; background: #ffffff; border: none;
@@ -231,7 +194,7 @@
     .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
     .accordion-inner {
       position: relative;
-      padding: 18px 22px 24px;
+      padding: 18px 20px 22px;
       background-color: #f9f7f3;
       overflow: hidden;
     }
@@ -247,15 +210,39 @@
       z-index: 1;
     }
     .accordion-body { position: relative; z-index: 2; }
-    .info-list { list-style: none; }
-    .info-item { display: flex; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed rgba(20,34,56,0.08); }
-    .info-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .info-num { font-family: var(--font-serif); font-size: 13px; font-weight: 700; color: var(--point-orange); }
-    .info-text h4 { font-size: 13.5px; color: var(--point-navy); margin-bottom: 2px; }
-    .info-text p { font-size: 12.5px; color: #5b6470; line-height: 1.5; }
 
-    .process-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(20,34,56,0.12); }
-    .process-title { font-family: var(--font-serif); font-size: 13px; font-weight: 700; color: var(--point-navy); margin-bottom: 10px; }
+    .section-mini-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--point-navy);
+      margin-bottom: 10px;
+    }
+
+    .office-meta {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(20,34,56,0.09);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 12.8px;
+      line-height: 1.65;
+      color: #2f3844;
+    }
+    .office-meta div + div { margin-top: 4px; }
+    .office-meta strong { color: var(--point-navy); }
+
+    .feature-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .feature-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(224,109,59,0.22);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .feature-card h4 { font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin-bottom: 3px; }
+    .feature-card p { font-size: 12.5px; color: #545e6a; line-height: 1.48; }
+
+    .process-block { padding-top: 14px; border-top: 1px solid rgba(20,34,56,0.12); }
     .process-steps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
     .process-step { background: rgba(255,255,255,0.86); border: 1px solid rgba(20,34,56,0.09); border-radius: 10px; padding: 10px 11px; }
     .process-step strong { display: block; font-size: 11px; color: var(--point-orange); margin-bottom: 2px; }
@@ -354,34 +341,15 @@
         </form>
       </div>
 
-      <!-- 실제 후기 옅보기 캐러셀 -->
-      <div class="review-box">
-        <div class="review-head">
-          <strong>실제 후기 옅보기</strong>
-          <span>좌우로 넘겨보세요 →</span>
+      <!-- 당근 인증 세로 배치 (당근1.jpg → 당근2.jpg) -->
+      <div class="trust-card">
+        <div class="trust-head">
+          <strong>거제동 지역 주민이 먼저 확인한 곳</strong>
+          <p>오랜 밀착 대응으로 쌓아온 사업자인증·단골·후기 기록입니다.</p>
         </div>
-        <p class="review-sub">당근 동네 후기 중 상담·진행 흐름이 확인되는 사례만 모았습니다.</p>
-        <div class="review-track">
-          <div class="review-slide">
-            <div class="review-frame"><img src="당근후기1.jpg" alt="당근 후기 너에게난" /></div>
-            <div class="review-caption">팩트 위주 상담과 친절 응대 (너에게난)</div>
-          </div>
-          <div class="review-slide">
-            <div class="review-frame"><img src="당근후기2.jpg" alt="당근 후기 SH" /></div>
-            <div class="review-caption">법원 인근 긴장 완화 및 상세 안내 (SH)</div>
-          </div>
-          <div class="review-slide">
-            <div class="review-frame"><img src="당근후기3.jpg" alt="당근 후기 소공자" /></div>
-            <div class="review-caption">1년여 과정 끝 회생 마무리 (소공자)</div>
-          </div>
-          <div class="review-slide">
-            <div class="review-frame"><img src="당근후기4.jpg" alt="당근 후기 혀니" /></div>
-            <div class="review-caption">법원 앞 비교 후 실무 만족 (혀니)</div>
-          </div>
-          <div class="review-slide">
-            <div class="review-frame"><img src="당근후기25.jpg" alt="당근 후기 누구게" /></div>
-            <div class="review-caption">서류 접수부터 개시결정까지 (누구게)</div>
-          </div>
+        <div class="trust-stack">
+          <div class="trust-shot"><img src="당근1.jpg" alt="이룸법률사무소 당근 사업자인증 및 단골 1,039명" /></div>
+          <div class="trust-shot"><img src="당근2.jpg" alt="이룸법률사무소 당근 후기 92건 별점 4.7" /></div>
         </div>
       </div>
 
@@ -395,16 +363,32 @@
           <div class="accordion-inner">
             <div class="accordion-inner-bg" aria-hidden="true"></div>
             <div class="accordion-body">
-              <ul class="info-list">
-                <li class="info-item"><div class="info-num">01</div><div class="info-text"><h4>법원 실무 중심 누적 운영</h4><p>회생 사건 심사 흐름과 보정 포인트를 기준으로 사건을 검토합니다.</p></div></li>
-                <li class="info-item"><div class="info-num">02</div><div class="info-text"><h4>다양한 채무·소득 유형 경험</h4><p>급여소득자·자영업자 등 상황별 변제계획안 설계를 지원합니다.</p></div></li>
-                <li class="info-item"><div class="info-num">03</div><div class="info-text"><h4>기각·보정 리스크 최소화</h4><p>사전 자격 점검과 서류 보완으로 불필요한 지연을 줄입니다.</p></div></li>
-                <li class="info-item"><div class="info-num">04</div><div class="info-text"><h4>현실적인 변제 부담 조정</h4><p>소득·생계비·재산 기준에 맞춰 법령 범위 내 조정 가능성을 안내합니다.</p></div></li>
-                <li class="info-item"><div class="info-num">05</div><div class="info-text"><h4>전담 실무팀 밀착 대응</h4><p>접수부터 보정 대응까지 담당자가 끊김 없이 안내합니다.</p></div></li>
-              </ul>
+              <p class="section-mini-title">위치 · 연락처 · 이력</p>
+              <div class="office-meta">
+                <div><strong>위치:</strong> 부산 연제구 거제동 (부산회생법원 인근)</div>
+                <div><strong>대표:</strong> 장혜승 대표변호사</div>
+                <div><strong>연락처:</strong> 1533-0560 (비공개 상담 접수)</div>
+                <div><strong>실적:</strong> 법원 앞 10년 이상 운영 · 누적 회생 진행 1,100건 이상</div>
+              </div>
+
+              <p class="section-mini-title">이룸만의 특화 서비스</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <h4>채권자 연락 대신 응대</h4>
+                  <p>채권자 독촉 연락은 사무실로 돌려 대신 받아드립니다.</p>
+                </div>
+                <div class="feature-card">
+                  <h4>법원 앞 직접 접수·진행</h4>
+                  <p>우편 접수로 며칠~몇 주 밀리는 지연을 줄이려 법원 앞에서 직접 진행합니다.</p>
+                </div>
+                <div class="feature-card">
+                  <h4>수임료 분납 진행</h4>
+                  <p>채무로 힘든 의뢰인의 사정을 고려해 수임료는 분납으로 진행합니다.</p>
+                </div>
+              </div>
 
               <div class="process-block">
-                <p class="process-title">개인회생 진행 절차</p>
+                <p class="section-mini-title">개인회생 진행 절차</p>
                 <div class="process-steps">
                   <div class="process-step"><strong>01 · 접수</strong><span>상담 및 서류 검토</span></div>
                   <div class="process-step"><strong>02 · 중단</strong><span>금지명령·독촉 제동</span></div>
