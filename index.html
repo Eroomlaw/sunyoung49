@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>현선영(49세), 개인회생 인가 한 달 차의 기록 | 이룸법률사무소</title>
-  
+
   <!-- 감성 명조(Noto Serif KR) + 깔끔한 고딕(Pretendard) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,6 @@
       --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       --point-orange: #e06d3b;
       --point-navy: #142238;
-      /* 모바일 주소창 출렁거림 방지용 고정 높이 변수 (JS에서 1회 고정) */
       --stable-vh: 100svh;
     }
 
@@ -27,21 +26,27 @@
       padding: 0;
     }
 
-    html, body {
+    html {
       width: 100%;
+      background-color: #0b0d12;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100%;
       background-color: #0b0d12;
       color: #fff;
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      overscroll-behavior-y: none; /* 상하 바운스 덜컹거림 방지 */
+      -webkit-overflow-scrolling: touch;
     }
 
-    /* 스크롤텔링 씬 공통 구조 */
+    /* 스크롤텔링 씬 공통 구조 (overflow-x: clip 제거하여 sticky 스크롤 보장) */
     .story-scene {
       position: relative;
       width: 100%;
-      overflow-x: clip;
     }
 
     /* 오래된 흑백영화 필름 노이즈(그레인) 레이어 - 스토리 구간에만 적용 */
@@ -51,12 +56,12 @@
       inset: 0;
       pointer-events: none;
       z-index: 4;
-      opacity: 0.08; /* 노이즈 진하기 (0.05 ~ 0.14 사이 조절) */
+      opacity: 0.08;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
       animation: filmGrainShift 0.35s steps(4) infinite;
     }
 
-    /* 배경 고정 레이어 (고정 높이 --stable-vh 사용으로 덜컹거림 제거) */
+    /* 배경 고정 레이어 */
     .bg-sticky {
       position: sticky;
       top: 0;
@@ -65,7 +70,6 @@
       overflow: hidden;
       z-index: 1;
       transform: translateZ(0);
-      backface-visibility: hidden;
     }
 
     .bg-image {
@@ -74,8 +78,7 @@
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
-      transform: scale(1.06) translateZ(0); /* 우측 하단 작은 마크 화면 밖으로 밀어내기 */
-      will-change: transform;
+      transform: scale(1.06) translateZ(0);
     }
 
     /* 배경 위 가독성용 은은한 오버레이 */
@@ -135,7 +138,6 @@
       transform: translate3d(0, 42px, 0);
       transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
     }
 
     .step.hero-step {
@@ -153,7 +155,6 @@
     .disperse-target {
       width: 100%;
       transform: translate3d(0, 0, 0);
-      will-change: transform, opacity, filter;
     }
 
     /* 한 줄씩 시간차를 두고 떠오르는 라인 */
@@ -167,7 +168,6 @@
     .step.visible .line {
       opacity: 1;
       transform: translate3d(0, 0, 0);
-      /* 올라오는 과정의 오래된 흑백 필름 노이즈·미세 떨림 */
       animation: oldFilmNoise 4.2s steps(2, end) infinite;
       text-shadow: 0 3px 20px rgba(0, 0, 0, 0.85), 0 0 2px rgba(255, 255, 255, 0.25);
     }
@@ -185,7 +185,7 @@
       animation-delay: 1.2s;
     }
 
-    /* 텍스트 자체가 흑백 필름 영사기처럼 아주 미세하게 떨리고 바래는 효과 */
+    /* 오래된 흑백 필름 영사기 자막 노이즈 */
     @keyframes oldFilmNoise {
       0%, 100% {
         opacity: 1;
@@ -224,7 +224,7 @@
       }
     }
 
-    /* 배경 노이즈 입자가 지글거리며 움직이는 효과 */
+    /* 배경 노이즈 입자 이동 */
     @keyframes filmGrainShift {
       0% { transform: translate3d(0, 0, 0); }
       25% { transform: translate3d(-2%, 1%, 0); }
@@ -233,7 +233,6 @@
       100% { transform: translate3d(2%, 1%, 0); }
     }
 
-    /* 타이포그래피 (박스 제거, 그림자만으로 깊이감 부여) */
     .meta-tag {
       font-size: 13.5px;
       font-weight: 500;
@@ -296,7 +295,7 @@
       50% { transform: translate3d(0, 8px, 0); opacity: 1; }
     }
 
-    /* 씬 4: 상담 신청(CTA) 섹션 (필름 노이즈 제외, 깔끔한 화면) */
+    /* 씬 4: 상담 신청 CTA */
     .cta-section {
       position: relative;
       z-index: 10;
@@ -533,7 +532,6 @@
       </div>
 
       <div class="form-card">
-        <!-- Formspree 주소로 action을 교체하세요 -->
         <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
           <div class="form-group">
             <label for="name">성함</label>
@@ -574,9 +572,7 @@
     </div>
   </section>
 
-  <!-- 스크롤 감지 + 모바일 높이 고정 + 상단 모래알 소멸 애니메이션 -->
   <script>
-    // 모바일 스크롤 방향 전환 시 주소창으로 인한 높이 출렁거림(덜컹거림) 방지
     let stableHeight = window.innerHeight;
     let lastWidth = window.innerWidth;
 
@@ -587,7 +583,6 @@
 
     lockStableViewportHeight();
 
-    // 가로 폭이 바뀔 때(기기 회전 등)만 높이 재계산
     window.addEventListener('resize', () => {
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth;
@@ -596,19 +591,17 @@
       }
     }, { passive: true });
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '-12% 0px -12% 0px',
-      threshold: 0.25
-    };
-
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         }
       });
-    }, observerOptions);
+    }, {
+      root: null,
+      rootMargin: '-10% 0px -10% 0px',
+      threshold: 0.2
+    });
 
     document.querySelectorAll('.step').forEach((step) => {
       if (!step.classList.contains('hero-step')) {
@@ -616,7 +609,6 @@
       }
     });
 
-    // 상단 영역 진입 시 모래알이 흩어지듯 자연스럽게 사라지는 효과
     const disperseTargets = document.querySelectorAll('.disperse-target');
     let ticking = false;
 
@@ -639,14 +631,9 @@
         const progress = Math.max(0, Math.min(1, raw));
         const eased = progress * progress;
 
-        const opacity = 1 - eased;
-        const blurPx = (eased * 6.5).toFixed(2);
-        const liftY = -(eased * 22).toFixed(1);
-        const scale = (1 + eased * 0.035).toFixed(3);
-
-        el.style.opacity = opacity.toFixed(3);
-        el.style.filter = `blur(${blurPx}px)`;
-        el.style.transform = `translate3d(0, ${liftY}px, 0) scale(${scale})`;
+        el.style.opacity = (1 - eased).toFixed(3);
+        el.style.filter = `blur(${(eased * 6.5).toFixed(2)}px)`;
+        el.style.transform = `translate3d(0, ${-(eased * 22).toFixed(1)}px, 0) scale(${(1 + eased * 0.035).toFixed(3)})`;
       });
 
       ticking = false;
