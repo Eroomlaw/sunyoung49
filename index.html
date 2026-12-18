@@ -43,13 +43,13 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* 스크롤텔링 씬 공통 구조 (overflow-x: clip 제거하여 sticky 스크롤 보장) */
+    /* 스크롤텔링 씬 공통 구조 */
     .story-scene {
       position: relative;
       width: 100%;
     }
 
-    /* 오래된 흑백영화 필름 노이즈(그레인) 레이어 - 스토리 구간에만 적용 */
+    /* 오래된 흑백영화 필름 노이즈(그레인) 레이어 */
     .story-scene::after {
       content: "";
       position: absolute;
@@ -301,7 +301,7 @@
       z-index: 10;
       background: #f6f4f0;
       color: #1b222c;
-      padding: 72px 20px 84px;
+      padding: 72px 20px 64px;
     }
 
     .cta-inner {
@@ -335,6 +335,7 @@
       border-radius: 22px;
       padding: 30px 24px;
       box-shadow: 0 14px 36px rgba(20, 34, 56, 0.08);
+      margin-bottom: 20px;
     }
 
     .form-group {
@@ -397,6 +398,176 @@
       font-size: 13px;
       line-height: 1.55;
       color: #6b7482;
+    }
+
+    /* 아코디언 히든박스 */
+    .accordion-container {
+      margin-top: 16px;
+      border: 1px solid #e1dbd2;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .accordion-container:hover {
+      box-shadow: 0 6px 18px rgba(20, 34, 56, 0.05);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 16px 20px;
+      background: #ffffff;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--point-navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .accordion-trigger:active {
+      background-color: #faf8f5;
+    }
+
+    .accordion-trigger .icon-arrow {
+      font-size: 12px;
+      color: #8c7e6e;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .accordion-container.active .icon-arrow {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .accordion-inner {
+      padding: 4px 22px 24px;
+      /* 이룸 워터마크 배경 이미지 적용 (4.webp) */
+      background-image: url('4.webp');
+      background-size: 160px auto;
+      background-repeat: repeat;
+      background-position: top left;
+      position: relative;
+    }
+
+    /* 워터마크 가독성을 위한 아주 옅은 반투명 레이어 */
+    .accordion-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.88);
+      z-index: 1;
+    }
+
+    .accordion-body {
+      position: relative;
+      z-index: 2;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(20, 34, 56, 0.08);
+    }
+
+    .info-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-num {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--point-orange);
+      background: rgba(224, 109, 59, 0.08);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-text h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--point-navy);
+      line-height: 1.45;
+      margin-bottom: 2px;
+    }
+
+    .info-text p {
+      font-size: 13px;
+      color: #616a75;
+      line-height: 1.5;
+    }
+
+    /* 히든박스 내 개인회생 진행 절차 */
+    .process-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(20, 34, 56, 0.12);
+    }
+
+    .process-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--point-navy);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .process-step {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(20, 34, 56, 0.09);
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+
+    .process-step strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--point-orange);
+      margin-bottom: 2px;
+    }
+
+    .process-step span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--point-navy);
+      line-height: 1.35;
     }
 
     .footer-brand {
@@ -473,6 +644,13 @@
           <span class="line">더는 혼자 감당이 안 돼서</span>
           <span class="line">오랜 친구한테 처음으로</span>
           <span class="line">다 털어놓았습니다.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="float-text disperse-target">
+          <span class="line">일, 가족, 힘들게 견디던 시간….</span>
+          <span class="line small-gap">기댈 곳 없는 내 처지….</span>
         </div>
       </div>
 
@@ -565,6 +743,79 @@
         </form>
       </div>
 
+      <!-- 이룸 법률사무소 소개 히든박스 (아코디언) -->
+      <div class="accordion-container" id="infoAccordion">
+        <button type="button" class="accordion-trigger" onclick="toggleAccordion()">
+          <span>이룸법률사무소가 궁금하시면 클릭</span>
+          <span class="icon-arrow">▼</span>
+        </button>
+        <div class="accordion-content" id="accordionContent">
+          <div class="accordion-inner">
+            <div class="accordion-body">
+              <ul class="info-list">
+                <li class="info-item">
+                  <div class="info-num">1</div>
+                  <div class="info-text">
+                    <h4>10년 이상 법원 앞 운영 노하우</h4>
+                    <p>오랜 세월 동안 법원 실무 트렌드와 심사 기준을 정확히 꿰뚫고 진행합니다.</p>
+                  </div>
+                </li>
+                <li class="info-item">
+                  <div class="info-num">2</div>
+                  <div class="info-text">
+                    <h4>1,100건 이상 회생 성공 노하우</h4>
+                    <p>다양한 직군과 다채로운 채무 상황을 해결해 온 풍부한 실전 사례를 보유하고 있습니다.</p>
+                  </div>
+                </li>
+                <li class="info-item">
+                  <div class="info-num">3</div>
+                  <div class="info-text">
+                    <h4>변제금 미납만 없으면 인가율 100%</h4>
+                    <p>법원이 요구하는 자격 조건과 서류를 철저히 보완하여 기각 없는 결과를 만듭니다.</p>
+                  </div>
+                </li>
+                <li class="info-item">
+                  <div class="info-num">4</div>
+                  <div class="info-text">
+                    <h4>평균 80% 이상 탕감 (개인 상황에 따라 최대 90% 이상)</h4>
+                    <p>의뢰인의 생계비와 재산 상태를 법률적으로 꼼꼼히 소명하여 탕감률을 극대화합니다.</p>
+                  </div>
+                </li>
+                <li class="info-item">
+                  <div class="info-num">5</div>
+                  <div class="info-text">
+                    <h4>업계 평균보다 20% 이상 빠른 사건 진행</h4>
+                    <p>전담 실무팀의 신속한 보정 대응으로 지체 없이 금지명령과 인가를 이끌어냅니다.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="process-block">
+                <p class="process-title">개인회생 진행 절차</p>
+                <div class="process-steps">
+                  <div class="process-step">
+                    <strong>01 · 접수</strong>
+                    <span>상담 및 서류 검토</span>
+                  </div>
+                  <div class="process-step">
+                    <strong>02 · 중단</strong>
+                    <span>금지명령·독촉 제동</span>
+                  </div>
+                  <div class="process-step">
+                    <strong>03 · 개시</strong>
+                    <span>법원 개시결정</span>
+                  </div>
+                  <div class="process-step">
+                    <strong>04 · 인가</strong>
+                    <span>변제계획 인가·수행</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="footer-brand">
         <strong>이룸법률사무소</strong><br />
         * 위 사연은 의뢰인의 실제 사례를 바탕으로 각색되었습니다.
@@ -647,6 +898,26 @@
     }, { passive: true });
 
     updateSandDisperse();
+
+    // 아코디언 토글 제어 함수
+    function toggleAccordion() {
+      const container = document.getElementById('infoAccordion');
+      const content = document.getElementById('accordionContent');
+
+      const isOpen = container.classList.contains('active');
+
+      if (isOpen) {
+        container.classList.remove('active');
+        content.style.maxHeight = '0px';
+      } else {
+        container.classList.add('active');
+        content.style.maxHeight = content.scrollHeight + 'px';
+
+        setTimeout(() => {
+          container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 150);
+      }
+    }
   </script>
 </body>
 </html>
