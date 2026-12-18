@@ -17,6 +17,8 @@
       --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       --point-orange: #e06d3b;
       --point-navy: #142238;
+      /* 모바일 주소창 출렁거림 방지용 고정 높이 변수 (JS에서 1회 고정) */
+      --stable-vh: 100svh;
     }
 
     * {
@@ -32,22 +34,38 @@
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      overscroll-behavior-y: none; /* 상하 바운스 덜컹거림 방지 */
     }
 
     /* 스크롤텔링 씬 공통 구조 */
     .story-scene {
       position: relative;
       width: 100%;
+      overflow-x: clip;
     }
 
-    /* 배경 고정 레이어 (모바일 지터링 방지 100svh 적용) */
+    /* 오래된 흑백영화 필름 노이즈(그레인) 레이어 - 스토리 구간에만 적용 */
+    .story-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.08; /* 노이즈 진하기 (0.05 ~ 0.14 사이 조절) */
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: filmGrainShift 0.35s steps(4) infinite;
+    }
+
+    /* 배경 고정 레이어 (고정 높이 --stable-vh 사용으로 덜컹거림 제거) */
     .bg-sticky {
       position: sticky;
       top: 0;
       width: 100%;
-      height: 100svh;
+      height: var(--stable-vh);
       overflow: hidden;
       z-index: 1;
+      transform: translateZ(0);
+      backface-visibility: hidden;
     }
 
     .bg-image {
@@ -56,7 +74,8 @@
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
-      transform: scale(1.06); /* 우측 하단 작은 마크 화면 밖으로 밀어내기 */
+      transform: scale(1.06) translateZ(0); /* 우측 하단 작은 마크 화면 밖으로 밀어내기 */
+      will-change: transform;
     }
 
     /* 배경 위 가독성용 은은한 오버레이 */
@@ -97,7 +116,7 @@
     .story-track {
       position: relative;
       z-index: 3;
-      margin-top: -100svh;
+      margin-top: calc(-1 * var(--stable-vh));
       padding: 0 28px;
       max-width: 540px;
       margin-left: auto;
@@ -106,45 +125,113 @@
 
     /* 박스 없이 폰트만 공중에 떠 있듯 떠오르는 스텝 */
     .step {
-      min-height: 76svh;
+      min-height: calc(var(--stable-vh) * 0.76);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       opacity: 0;
-      transform: translateY(42px);
+      transform: translate3d(0, 42px, 0);
       transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
     .step.hero-step {
-      min-height: 92svh;
+      min-height: calc(var(--stable-vh) * 0.92);
       justify-content: space-between;
-      padding: 18svh 0 10svh;
+      padding: calc(var(--stable-vh) * 0.18) 0 calc(var(--stable-vh) * 0.1);
     }
 
     .step.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* 스크롤 상단 모래알 소멸 대상 래퍼 */
+    .disperse-target {
+      width: 100%;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity, filter;
     }
 
     /* 한 줄씩 시간차를 두고 떠오르는 라인 */
     .line {
       display: block;
       opacity: 0;
-      transform: translateY(20px);
+      transform: translate3d(0, 20px, 0);
       transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .step.visible .line {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+      /* 올라오는 과정의 오래된 흑백 필름 노이즈·미세 떨림 */
+      animation: oldFilmNoise 4.2s steps(2, end) infinite;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.85), 0 0 2px rgba(255, 255, 255, 0.25);
     }
 
-    .step.visible .line:nth-child(2) { transition-delay: 0.25s; }
-    .step.visible .line:nth-child(3) { transition-delay: 0.5s; }
-    .step.visible .line:nth-child(4) { transition-delay: 0.75s; }
+    .step.visible .line:nth-child(2) {
+      transition-delay: 0.25s;
+      animation-delay: 0.4s;
+    }
+    .step.visible .line:nth-child(3) {
+      transition-delay: 0.5s;
+      animation-delay: 0.8s;
+    }
+    .step.visible .line:nth-child(4) {
+      transition-delay: 0.75s;
+      animation-delay: 1.2s;
+    }
+
+    /* 텍스트 자체가 흑백 필름 영사기처럼 아주 미세하게 떨리고 바래는 효과 */
+    @keyframes oldFilmNoise {
+      0%, 100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: contrast(1) brightness(1);
+      }
+      12% {
+        opacity: 0.92;
+        transform: translate3d(-0.4px, 0.2px, 0);
+        filter: contrast(1.08) brightness(0.95);
+      }
+      18% {
+        opacity: 0.98;
+        transform: translate3d(0.3px, -0.3px, 0);
+        filter: contrast(1.02) brightness(1.02);
+      }
+      35% {
+        opacity: 0.86;
+        transform: translate3d(0.5px, 0.1px, 0);
+        filter: contrast(1.12) brightness(0.9);
+      }
+      38% {
+        opacity: 0.97;
+        transform: translate3d(-0.2px, 0, 0);
+        filter: contrast(1) brightness(1);
+      }
+      64% {
+        opacity: 0.9;
+        transform: translate3d(-0.3px, -0.2px, 0);
+        filter: contrast(1.05) brightness(0.94);
+      }
+      72% {
+        opacity: 0.99;
+        transform: translate3d(0.2px, 0.3px, 0);
+        filter: contrast(1) brightness(1.01);
+      }
+    }
+
+    /* 배경 노이즈 입자가 지글거리며 움직이는 효과 */
+    @keyframes filmGrainShift {
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-2%, 1%, 0); }
+      50% { transform: translate3d(1%, -2%, 0); }
+      75% { transform: translate3d(-1%, -1%, 0); }
+      100% { transform: translate3d(2%, 1%, 0); }
+    }
 
     /* 타이포그래피 (박스 제거, 그림자만으로 깊이감 부여) */
     .meta-tag {
@@ -205,11 +292,11 @@
     }
 
     @keyframes floatUpDown {
-      0%, 100% { transform: translateY(0); opacity: 0.6; }
-      50% { transform: translateY(8px); opacity: 1; }
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.6; }
+      50% { transform: translate3d(0, 8px, 0); opacity: 1; }
     }
 
-    /* 씬 4: 상담 신청(CTA) 섹션 */
+    /* 씬 4: 상담 신청(CTA) 섹션 (필름 노이즈 제외, 깔끔한 화면) */
     .cta-section {
       position: relative;
       z-index: 10;
@@ -338,7 +425,7 @@
 
     <div class="story-track">
       <div class="step hero-step visible">
-        <div>
+        <div class="disperse-target">
           <p class="meta-tag">현선영 (49세) · 개인회생 인가 한 달 차</p>
           <h1 class="serif-title">
             모르는 번호가 울릴 때마다<br />
@@ -349,7 +436,7 @@
       </div>
 
       <div class="step">
-        <div class="float-text">
+        <div class="float-text disperse-target">
           <span class="line">처음엔 정말 잠깐일 줄 알았어요.</span>
           <span class="line">이번 달만 넘기면 괜찮겠지,</span>
           <span class="line">조금만 버티면 되겠지.</span>
@@ -357,7 +444,7 @@
       </div>
 
       <div class="step">
-        <div class="float-text">
+        <div class="float-text disperse-target">
           <span class="line accent">보험대출, 현금서비스, 카드 돌려막기…</span>
           <span class="line small-gap">저축은행까지 손대고 나서야 알았죠.</span>
           <span class="line">아, 이건 내가 막을수록</span>
@@ -366,7 +453,7 @@
       </div>
 
       <div class="step">
-        <div class="float-text">
+        <div class="float-text disperse-target">
           <span class="line">그때는 그냥</span>
           <span class="line">하루가 온통 빚 생각뿐이었습니다.</span>
         </div>
@@ -383,7 +470,7 @@
 
     <div class="story-track">
       <div class="step">
-        <div class="float-text">
+        <div class="float-text disperse-target">
           <span class="line">더는 혼자 감당이 안 돼서</span>
           <span class="line">오랜 친구한테 처음으로</span>
           <span class="line">다 털어놓았습니다.</span>
@@ -391,7 +478,7 @@
       </div>
 
       <div class="step">
-        <div>
+        <div class="disperse-target">
           <p class="dialogue-quote line">“선영아, 너 혼자 안고 가지 마.”</p>
           <div class="float-text">
             <span class="line">창피해서 고개도 못 들고 있었는데</span>
@@ -413,7 +500,7 @@
 
     <div class="story-track">
       <div class="step">
-        <div class="float-text">
+        <div class="float-text disperse-target">
           <span class="line">반신반의하면서 눌렀던 상담 버튼 하나.</span>
           <span class="line small-gap">신청 후 1년이라는 시간이 흘러</span>
           <span class="line accent">최종 인가를 받은 지 한 달이 된 지금.</span>
@@ -421,7 +508,7 @@
       </div>
 
       <div class="step">
-        <div class="float-text">
+        <div class="float-text disperse-target">
           <span class="line accent">요즘은 다시 태어난 기분입니다.</span>
           <span class="line small-gap">모르는 번호가 와도 더 이상 안 떨리고,</span>
           <span class="line">오늘 저녁엔 뭐 해 먹을지 고민하는</span>
@@ -487,8 +574,28 @@
     </div>
   </section>
 
-  <!-- 스크롤 감지 애니메이션 -->
+  <!-- 스크롤 감지 + 모바일 높이 고정 + 상단 모래알 소멸 애니메이션 -->
   <script>
+    // 모바일 스크롤 방향 전환 시 주소창으로 인한 높이 출렁거림(덜컹거림) 방지
+    let stableHeight = window.innerHeight;
+    let lastWidth = window.innerWidth;
+
+    function lockStableViewportHeight() {
+      stableHeight = window.innerHeight;
+      document.documentElement.style.setProperty('--stable-vh', `${stableHeight}px`);
+    }
+
+    lockStableViewportHeight();
+
+    // 가로 폭이 바뀔 때(기기 회전 등)만 높이 재계산
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        lockStableViewportHeight();
+        updateSandDisperse();
+      }
+    }, { passive: true });
+
     const observerOptions = {
       root: null,
       rootMargin: '-12% 0px -12% 0px',
@@ -508,6 +615,51 @@
         observer.observe(step);
       }
     });
+
+    // 상단 영역 진입 시 모래알이 흩어지듯 자연스럽게 사라지는 효과
+    const disperseTargets = document.querySelectorAll('.disperse-target');
+    let ticking = false;
+
+    function updateSandDisperse() {
+      const startY = stableHeight * 0.26;
+      const endY = stableHeight * 0.04;
+
+      disperseTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const centerTop = rect.top + Math.min(rect.height * 0.35, 80);
+
+        if (centerTop >= startY) {
+          el.style.opacity = '1';
+          el.style.filter = 'blur(0px)';
+          el.style.transform = 'translate3d(0, 0px, 0) scale(1)';
+          return;
+        }
+
+        const raw = (startY - centerTop) / (startY - endY);
+        const progress = Math.max(0, Math.min(1, raw));
+        const eased = progress * progress;
+
+        const opacity = 1 - eased;
+        const blurPx = (eased * 6.5).toFixed(2);
+        const liftY = -(eased * 22).toFixed(1);
+        const scale = (1 + eased * 0.035).toFixed(3);
+
+        el.style.opacity = opacity.toFixed(3);
+        el.style.filter = `blur(${blurPx}px)`;
+        el.style.transform = `translate3d(0, ${liftY}px, 0) scale(${scale})`;
+      });
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateSandDisperse);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    updateSandDisperse();
   </script>
 </body>
 </html>
