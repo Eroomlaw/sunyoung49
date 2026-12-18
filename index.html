@@ -10,6 +10,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
+  <!-- Meta Pixel (이룸법률사무소 실제 운영 픽셀 ID: 1881460773209539) -->
+  <script>
+    const META_PIXEL_ID = "1881460773209539";
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+    fbq("init", META_PIXEL_ID);
+    fbq("track", "PageView");
+
+    function trackMetaEvent(eventName, params) {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", eventName, params || {});
+      }
+    }
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1881460773209539&ev=PageView&noscript=1" /></noscript>
+
   <style>
     :root {
       --font-serif: 'Noto Serif KR', serif;
@@ -22,11 +47,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      width: 100%;
-      background-color: var(--bg-dark);
-      -webkit-text-size-adjust: 100%;
-    }
+    html { width: 100%; background-color: var(--bg-dark); -webkit-text-size-adjust: 100%; }
 
     body {
       width: 100%;
@@ -39,22 +60,9 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* 씬 사이 자연스러운 암전 여백 */
-    .scene-gap {
-      width: 100%;
-      height: 140px;
-      background-color: var(--bg-dark);
-      position: relative;
-      z-index: 5;
-    }
+    .scene-gap { width: 100%; height: 140px; background-color: var(--bg-dark); position: relative; z-index: 5; }
+    .story-scene { position: relative; width: 100%; background-color: var(--bg-dark); }
 
-    .story-scene {
-      position: relative;
-      width: 100%;
-      background-color: var(--bg-dark);
-    }
-
-    /* 정적 그레인 (움직이는 애니메이션 제거로 스크롤 덜컹거림 방지) */
     .story-scene::after {
       content: "";
       position: absolute;
@@ -65,126 +73,28 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .bg-sticky {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      height: var(--stable-vh);
-      overflow: hidden;
-      z-index: 1;
-      transform: translateZ(0);
-    }
+    .bg-sticky { position: sticky; top: 0; width: 100%; height: var(--stable-vh); overflow: hidden; z-index: 1; transform: translateZ(0); }
+    .bg-image { width: 100%; height: 100%; background-size: cover; background-position: center center; background-repeat: no-repeat; transform: scale(1.04) translateZ(0); }
+    .bg-overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .overlay-scene1 { background: linear-gradient(180deg, #0b0d12 0%, rgba(11,13,18,0.42) 18%, rgba(11,13,18,0.40) 78%, #0b0d12 100%); }
+    .overlay-scene2 { background: linear-gradient(180deg, #0b0d12 0%, rgba(24,16,10,0.46) 18%, rgba(24,16,10,0.42) 78%, #0b0d12 100%); }
+    .overlay-scene3 { background: linear-gradient(180deg, #0b0d12 0%, rgba(10,26,46,0.34) 18%, rgba(10,26,46,0.36) 78%, #0b0d12 100%); }
 
-    .bg-image {
-      width: 100%;
-      height: 100%;
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      transform: scale(1.04) translateZ(0);
-    }
+    .story-track { position: relative; z-index: 3; margin-top: calc(-1 * var(--stable-vh)); padding: 0 28px; max-width: 540px; margin-left: auto; margin-right: auto; }
+    .step { min-height: calc(var(--stable-vh) * 0.72); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+    .step.hero-step { min-height: calc(var(--stable-vh) * 0.92); justify-content: space-between; padding: calc(var(--stable-vh) * 0.18) 0 calc(var(--stable-vh) * 0.1); }
+    .step.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    .disperse-target { width: 100%; will-change: opacity, transform; }
 
-    /* 상·하단 자연스러운 연결용 그라데이션 페이드 */
-    .bg-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .overlay-scene1 {
-      background: linear-gradient(
-        180deg,
-        #0b0d12 0%,
-        rgba(11, 13, 18, 0.42) 18%,
-        rgba(11, 13, 18, 0.40) 78%,
-        #0b0d12 100%
-      );
-    }
-
-    .overlay-scene2 {
-      background: linear-gradient(
-        180deg,
-        #0b0d12 0%,
-        rgba(24, 16, 10, 0.46) 18%,
-        rgba(24, 16, 10, 0.42) 78%,
-        #0b0d12 100%
-      );
-    }
-
-    .overlay-scene3 {
-      background: linear-gradient(
-        180deg,
-        #0b0d12 0%,
-        rgba(10, 26, 46, 0.34) 18%,
-        rgba(10, 26, 46, 0.36) 78%,
-        #0b0d12 100%
-      );
-    }
-
-    .story-track {
-      position: relative;
-      z-index: 3;
-      margin-top: calc(-1 * var(--stable-vh));
-      padding: 0 28px;
-      max-width: 540px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .step {
-      min-height: calc(var(--stable-vh) * 0.72);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      opacity: 0;
-      transform: translate3d(0, 32px, 0);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .step.hero-step {
-      min-height: calc(var(--stable-vh) * 0.92);
-      justify-content: space-between;
-      padding: calc(var(--stable-vh) * 0.18) 0 calc(var(--stable-vh) * 0.1);
-    }
-
-    .step.visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .disperse-target {
-      width: 100%;
-      will-change: opacity, transform;
-    }
-
-    .line {
-      display: block;
-      opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* transform 떨림 없이 opacity만 아주 은은하게 숨쉬는 필름 자막 효과 */
-    .step.visible .line {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      animation: softFilmBreath 5s ease-in-out infinite;
-      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.6);
-    }
-
+    .line { display: block; opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+    .step.visible .line { opacity: 1; transform: translate3d(0, 0, 0); animation: softFilmBreath 5s ease-in-out infinite; text-shadow: 0 3px 20px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.6); }
     .step.visible .line:nth-child(2) { transition-delay: 0.2s; animation-delay: 0.6s; }
     .step.visible .line:nth-child(3) { transition-delay: 0.4s; animation-delay: 1.2s; }
     .step.visible .line:nth-child(4) { transition-delay: 0.6s; animation-delay: 1.8s; }
     .step.visible .line:nth-child(5) { transition-delay: 0.8s; animation-delay: 2.2s; }
     .step.visible .line:nth-child(6) { transition-delay: 1.0s; animation-delay: 2.6s; }
 
-    @keyframes softFilmBreath {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.84; }
-    }
+    @keyframes softFilmBreath { 0%, 100% { opacity: 1; } 50% { opacity: 0.84; } }
 
     .meta-tag { font-size: 13.5px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.85); margin-bottom: 18px; }
     .serif-title { font-family: var(--font-serif); font-size: clamp(24px, 6.4vw, 32px); line-height: 1.58; font-weight: 600; word-break: keep-all; }
@@ -203,9 +113,9 @@
       padding: 120px 20px 64px;
     }
     .cta-inner { max-width: 480px; margin: 0 auto; }
-    .cta-header { text-align: center; margin-bottom: 30px; }
-    .cta-header h2 { font-family: var(--font-serif); font-size: 24px; line-height: 1.5; color: var(--point-navy); margin-bottom: 12px; word-break: keep-all; }
-    .cta-header p { font-size: 15px; line-height: 1.65; color: #4f5866; word-break: keep-all; }
+    .cta-header { text-align: center; margin-bottom: 28px; }
+    .cta-header h2 { font-family: var(--font-serif); font-size: 23.5px; line-height: 1.54; color: var(--point-navy); margin-bottom: 10px; word-break: keep-all; }
+    .cta-header p { font-size: 14.5px; line-height: 1.68; color: #545e6a; word-break: keep-all; }
 
     .form-card { background: #ffffff; border-radius: 22px; padding: 28px 22px; box-shadow: 0 14px 36px rgba(20,34,56,0.08); margin-bottom: 20px; }
     .form-group { margin-bottom: 16px; }
@@ -214,134 +124,56 @@
       width: 100%; height: 50px; padding: 0 14px; font-size: 15px; font-family: var(--font-sans);
       border: 1px solid #d5dbe3; border-radius: 12px; background: #fafbfc; color: #1b222c; outline: none;
     }
+    .agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 4px 0 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #4f5866;
+      cursor: pointer;
+    }
+    .agree-row input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--point-orange); flex-shrink: 0; }
     .submit-btn {
-      width: 100%; height: 56px; margin-top: 6px; border: none; border-radius: 14px;
-      background: var(--point-orange); color: #fff; font-size: 16.5px; font-weight: 700; cursor: pointer;
+      width: 100%; height: 56px; border: none; border-radius: 14px;
+      background: var(--point-orange); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
     }
-    .privacy-note { margin-top: 14px; text-align: center; font-size: 12.5px; line-height: 1.55; color: #6b7482; }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .form-status { margin-top: 12px; font-size: 13px; font-weight: 600; text-align: center; min-height: 18px; }
+    .privacy-note { margin-top: 12px; text-align: center; font-size: 12.5px; line-height: 1.55; color: #6b7482; }
 
-    /* 당근 캡처 이미지 카드 (클릭 유도 방지 장치 포함) */
-    .trust-card {
-      background: #ffffff;
-      border: 1px solid #e4ded4;
-      border-radius: 18px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-    }
+    .trust-card { background: #ffffff; border: 1px solid #e4ded4; border-radius: 18px; padding: 18px 16px; margin-bottom: 14px; }
     .trust-head { margin-bottom: 10px; }
     .trust-head strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--point-navy); margin-bottom: 4px; }
     .trust-head p { font-size: 12.5px; color: #5b6470; line-height: 1.5; }
-
-    .capture-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #5b6470;
-      background: #f1eee9;
-      border: 1px solid #dfd8cd;
-      border-radius: 6px;
-      padding: 3px 8px;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-
+    .capture-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #5b6470; background: #f1eee9; border: 1px solid #dfd8cd; border-radius: 6px; padding: 3px 8px; margin-bottom: 10px; }
     .trust-stack { display: flex; flex-direction: column; gap: 14px; }
     .trust-item { display: flex; flex-direction: column; gap: 8px; }
-    .trust-shot {
-      width: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px dashed #d5cec2;
-      background: #faf9f7;
-      padding: 4px;
-      pointer-events: none;
-      user-select: none;
-    }
-    .trust-shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 7px;
-      opacity: 0.96;
-    }
-    .capture-note {
-      font-size: 11.5px;
-      color: #8a929d;
-      text-align: center;
-      margin-top: 2px;
-    }
-    .trust-meaning {
-      font-size: 13px;
-      line-height: 1.55;
-      color: #2f3844;
-      background: #faf8f5;
-      border-left: 3px solid var(--point-orange);
-      padding: 9px 12px;
-      border-radius: 0 10px 10px 0;
-      word-break: keep-all;
-    }
+    .trust-shot { width: 100%; border-radius: 10px; overflow: hidden; border: 2px dashed #d5cec2; background: #faf9f7; padding: 4px; pointer-events: none; user-select: none; }
+    .trust-shot img { display: block; width: 100%; height: auto; border-radius: 7px; opacity: 0.96; }
+    .capture-note { font-size: 11.5px; color: #8a929d; text-align: center; margin-top: 2px; }
+    .trust-meaning { font-size: 13px; line-height: 1.55; color: #2f3844; background: #faf8f5; border-left: 3px solid var(--point-orange); padding: 9px 12px; border-radius: 0 10px 10px 0; word-break: keep-all; }
     .trust-meaning strong { color: var(--point-navy); }
 
-    /* 히든박스 */
     .accordion-container { margin-top: 12px; border: 1px solid #e1dbd2; border-radius: 16px; overflow: hidden; background: #ffffff; }
-    .accordion-trigger {
-      width: 100%; padding: 16px 20px; background: #ffffff; border: none;
-      font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--point-navy);
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-    }
+    .accordion-trigger { width: 100%; padding: 16px 20px; background: #ffffff; border: none; font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--point-navy); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    .accordion-inner {
-      position: relative;
-      padding: 18px 20px 22px;
-      background-color: #f9f7f3;
-      overflow: hidden;
-    }
-    .accordion-inner-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('./4.webp');
-      background-size: 160px auto;
-      background-repeat: repeat;
-      background-position: top left;
-      opacity: 0.22;
-      pointer-events: none;
-      z-index: 1;
-    }
+    .accordion-inner { position: relative; padding: 18px 20px 22px; background-color: #f9f7f3; overflow: hidden; }
+    .accordion-inner-bg { position: absolute; inset: 0; background-image: url('./4.webp'); background-size: 160px auto; background-repeat: repeat; background-position: top left; opacity: 0.22; pointer-events: none; z-index: 1; }
     .accordion-body { position: relative; z-index: 2; }
-
-    .section-mini-title {
-      font-family: var(--font-serif);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--point-navy);
-      margin-bottom: 10px;
-    }
-
-    .office-meta {
-      background: rgba(255,255,255,0.88);
-      border: 1px solid rgba(20,34,56,0.09);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 12.8px;
-      line-height: 1.65;
-      color: #2f3844;
-    }
+    .section-mini-title { font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin-bottom: 10px; }
+    .office-meta { background: rgba(255,255,255,0.88); border: 1px solid rgba(20,34,56,0.09); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 12.8px; line-height: 1.65; color: #2f3844; }
     .office-meta div + div { margin-top: 4px; }
-    .office-meta strong { color: var(--point-navy); }
-
+    .office-meta a { color: var(--point-navy); text-decoration: none; font-weight: 700; }
     .feature-grid { display: flex; flex-direction: column; gap: 8px; }
-    .feature-card {
-      background: rgba(255,255,255,0.9);
-      border: 1px solid rgba(224,109,59,0.22);
-      border-radius: 12px;
-      padding: 11px 13px;
-    }
+    .feature-card { background: rgba(255,255,255,0.9); border: 1px solid rgba(224,109,59,0.22); border-radius: 12px; padding: 11px 13px; }
     .feature-card h4 { font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin-bottom: 3px; }
     .feature-card p { font-size: 12.5px; color: #545e6a; line-height: 1.48; }
 
-    .footer-brand { text-align: center; margin-top: 32px; font-size: 12.5px; line-height: 1.65; color: #7c8491; }
+    .footer-brand { text-align: center; margin-top: 32px; font-size: 12.5px; line-height: 1.7; color: #7c8491; }
     .footer-brand strong { color: var(--point-navy); font-size: 14px; }
+    .footer-brand a { color: #5b6470; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -365,7 +197,6 @@
     </div>
   </section>
 
-  <!-- 씬 1과 씬 2 사이 자연스러운 여백 -->
   <div class="scene-gap"></div>
 
   <section class="story-scene">
@@ -390,7 +221,6 @@
     </div>
   </section>
 
-  <!-- 씬 2와 씬 3 사이 자연스러운 여백 -->
   <div class="scene-gap"></div>
 
   <section class="story-scene">
@@ -417,19 +247,28 @@
   <section class="cta-section" id="consult-form">
     <div class="cta-inner">
       <div class="cta-header">
-        <h2>1년 전의 저처럼<br />혼자 밤잠을 설치고 계신가요?</h2>
-        <p>이룸법률사무소(장혜승 대표변호사)에서<br />내 조건에서 가능한지 비공개로 확인해 보세요.</p>
+        <h2>혼자 끌어안지 않으셔도 됩니다.</h2>
+        <p>급하게 결정하지 않으셔도 괜찮아요.<br />편하신 이름과 번호만 남겨두시면 조용히 여쭤볼게요.</p>
       </div>
 
       <div class="form-card">
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <form id="eroomLeadForm" action="https://formspree.io/f/xdeerkvn" method="POST">
+          <input type="hidden" name="_subject" value="[이룸 법률사무소] 현선영 스토리·개인회생 비공개 상담 신청" />
+          <input type="hidden" id="utmSource" name="utm_source" value="" />
+          <input type="hidden" id="utmMedium" name="utm_medium" value="" />
+          <input type="hidden" id="utmCampaign" name="utm_campaign" value="" />
+          <input type="hidden" id="utmContent" name="utm_content" value="" />
+          <input type="hidden" id="utmTerm" name="utm_term" value="" />
+          <input type="hidden" id="fbclidField" name="fbclid" value="" />
+          <input type="hidden" id="landingReferrer" name="referrer" value="" />
+
           <div class="form-group">
             <label for="name">성함</label>
-            <input type="text" id="name" name="name" placeholder="본인 확인 가능한 성함 입력" required />
+            <input type="text" id="name" name="name" placeholder="예: 김OO (가명 가능)" required />
           </div>
           <div class="form-group">
             <label for="phone">연락처</label>
-            <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
+            <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
           </div>
           <div class="form-group">
             <label for="debt">대략적인 채무 금액</label>
@@ -441,15 +280,22 @@
               <option value="1억 원 이상">1억 원 이상</option>
             </select>
           </div>
-          <button type="submit" class="submit-btn">비공개 무료 자격 조회 신청하기</button>
+
+          <label class="agree-row">
+            <input type="checkbox" id="privacyAgree" name="privacyAgree" value="동의" required />
+            <span>[필수] 상담 안내를 위한 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+
+          <button type="submit" id="submitBtn" class="submit-btn">조용히 가능 여부만 여쭤보기</button>
+          <div class="form-status" id="formStatus" role="status"></div>
+
           <p class="privacy-note">
-            접수 후 <strong>이룸법률사무소 전담팀</strong>이 직접 연락드립니다.<br />
+            접수 후 <strong>담당자가 비밀리에 연락</strong>드립니다.<br />
             단순 조회 신청은 신용점수에 아무런 영향을 주지 않습니다.
           </p>
         </form>
       </div>
 
-      <!-- 당근 캡처 이미지 카드 (클릭 방지 명시) -->
       <div class="trust-card">
         <div class="trust-head">
           <strong>거제동 지역 주민이 먼저 확인한 곳</strong>
@@ -473,7 +319,6 @@
         <p class="capture-note">* 위 이미지는 실제 당근 화면을 캡처한 자료로, 클릭되지 않습니다.</p>
       </div>
 
-      <!-- 이룸법률사무소 히든박스 -->
       <div class="accordion-container" id="infoAccordion">
         <button type="button" class="accordion-trigger" onclick="toggleAccordion()">
           <span>이룸법률사무소가 궁금하시면 클릭</span>
@@ -484,9 +329,9 @@
             <div class="accordion-inner-bg" aria-hidden="true"></div>
             <div class="accordion-body">
               <div class="office-meta">
-                <div><strong>위치:</strong> 부산 연제구 거제동 (부산회생법원 인근)</div>
+                <div><strong>위치:</strong> 부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)</div>
                 <div><strong>대표:</strong> 장혜승 대표변호사</div>
-                <div><strong>연락처:</strong> 1533-0560 (비공개 상담 접수)</div>
+                <div><strong>연락처:</strong> <a href="tel:1533-0560" class="phone-track-link">1533-0560</a> (비공개 상담 접수)</div>
                 <div><strong>실적:</strong> 법원 앞 10년 이상 운영 · 누적 회생 진행 1,100건 이상</div>
               </div>
 
@@ -511,23 +356,62 @@
       </div>
 
       <div class="footer-brand">
-        <strong>이룸법률사무소 · 대표변호사 장혜승</strong><br />
+        <strong>이룸법률사무소</strong> · 대표변호사 장혜승 · <a href="tel:1533-0560" class="phone-track-link">1533-0560</a><br />
+        부산광역시 연제구 법원남로15번길 9, 3층 (거제동, 덕원빌딩)<br />
         * 위 사연은 실제 사례를 바탕으로 각색되었으며, 결과는 개인별 사건에 따라 달라질 수 있습니다.
       </div>
     </div>
   </section>
 
   <script>
+    // UTM & fbclid 수집 + 전화 클릭 이벤트
+    (function captureTrackingParams() {
+      const params = new URLSearchParams(window.location.search);
+      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
+      keys.forEach((k) => {
+        const val = params.get(k);
+        if (val) {
+          try { sessionStorage.setItem("eroom_" + k, val); } catch (e) {}
+        }
+      });
+      function getSavedParam(k) {
+        const direct = params.get(k);
+        if (direct) return direct;
+        try { return sessionStorage.getItem("eroom_" + k) || ""; } catch (e) { return ""; }
+      }
+      const map = {
+        utmSource: "utm_source",
+        utmMedium: "utm_medium",
+        utmCampaign: "utm_campaign",
+        utmContent: "utm_content",
+        utmTerm: "utm_term",
+        fbclidField: "fbclid"
+      };
+      Object.keys(map).forEach((elId) => {
+        const el = document.getElementById(elId);
+        if (el) el.value = getSavedParam(map[elId]);
+      });
+      const refEl = document.getElementById("landingReferrer");
+      if (refEl) refEl.value = document.referrer || "(직접 유입 / 인앱 브라우저)";
+
+      document.querySelectorAll(".phone-track-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          trackMetaEvent("Contact", { content_name: "대표전화_1533_0560_클릭", content_category: "전화상담" });
+        });
+      });
+    })();
+
+    // 모바일 높이 고정 & 스크롤 소멸
     let stableHeight = window.innerHeight;
     let lastWidth = window.innerWidth;
 
     function lockStableViewportHeight() {
       stableHeight = window.innerHeight;
-      document.documentElement.style.setProperty('--stable-vh', `${stableHeight}px`);
+      document.documentElement.style.setProperty("--stable-vh", `${stableHeight}px`);
     }
     lockStableViewportHeight();
 
-    window.addEventListener('resize', () => {
+    window.addEventListener("resize", () => {
       if (window.innerWidth !== lastWidth) {
         lastWidth = window.innerWidth;
         lockStableViewportHeight();
@@ -536,14 +420,14 @@
     }, { passive: true });
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { root: null, rootMargin: '-8% 0px -8% 0px', threshold: 0.15 });
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
+    }, { root: null, rootMargin: "-8% 0px -8% 0px", threshold: 0.15 });
 
-    document.querySelectorAll('.step').forEach((step) => {
-      if (!step.classList.contains('hero-step')) observer.observe(step);
+    document.querySelectorAll(".step").forEach((step) => {
+      if (!step.classList.contains("hero-step")) observer.observe(step);
     });
 
-    const disperseTargets = document.querySelectorAll('.disperse-target');
+    const disperseTargets = document.querySelectorAll(".disperse-target");
     let ticking = false;
 
     function updateSandDisperse() {
@@ -553,8 +437,8 @@
         const rect = el.getBoundingClientRect();
         const centerTop = rect.top + Math.min(rect.height * 0.35, 80);
         if (centerTop >= startY) {
-          el.style.opacity = '1';
-          el.style.transform = 'translate3d(0,0,0)';
+          el.style.opacity = "1";
+          el.style.transform = "translate3d(0,0,0)";
           return;
         }
         const progress = Math.max(0, Math.min(1, (startY - centerTop) / (startY - endY)));
@@ -565,7 +449,7 @@
       ticking = false;
     }
 
-    window.addEventListener('scroll', () => {
+    window.addEventListener("scroll", () => {
       if (!ticking) {
         window.requestAnimationFrame(updateSandDisperse);
         ticking = true;
@@ -574,17 +458,60 @@
     updateSandDisperse();
 
     function toggleAccordion() {
-      const container = document.getElementById('infoAccordion');
-      const content = document.getElementById('accordionContent');
-      const isOpen = container.classList.contains('active');
+      const container = document.getElementById("infoAccordion");
+      const content = document.getElementById("accordionContent");
+      const isOpen = container.classList.contains("active");
       if (isOpen) {
-        container.classList.remove('active');
-        content.style.maxHeight = '0px';
+        container.classList.remove("active");
+        content.style.maxHeight = "0px";
       } else {
-        container.classList.add('active');
-        content.style.maxHeight = (content.scrollHeight + 160) + 'px';
+        container.classList.add("active");
+        content.style.maxHeight = (content.scrollHeight + 160) + "px";
       }
     }
+
+    // 전화번호 자동 하이픈 & Formspree 비동기 전송
+    const phoneInput = document.getElementById("phone");
+    phoneInput.addEventListener("input", (e) => {
+      let digits = e.target.value.replace(/[^0-9]/g, "");
+      if (digits.length > 3 && digits.length <= 7) digits = digits.slice(0, 3) + "-" + digits.slice(3);
+      else if (digits.length > 7) digits = digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7, 11);
+      e.target.value = digits;
+    });
+
+    const leadForm = document.getElementById("eroomLeadForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    leadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "조용히 접수 중...";
+      formStatus.textContent = "";
+
+      try {
+        const res = await fetch(leadForm.getAttribute("action"), {
+          method: "POST",
+          body: new FormData(leadForm),
+          headers: { Accept: "application/json" }
+        });
+        if (res.ok) {
+          trackMetaEvent("Lead", { content_name: "현선영_개인회생_상담신청", content_category: "개인회생_DB전환" });
+          formStatus.style.color = "#15803d";
+          formStatus.textContent = "접수되었습니다. 담당자가 비밀리에 연락드리겠습니다.";
+          leadForm.reset();
+        } else {
+          formStatus.style.color = "#dc2626";
+          formStatus.textContent = "전송 중 문제가 생겼습니다. 1533-0560으로 문의해 주세요.";
+        }
+      } catch {
+        formStatus.style.color = "#dc2626";
+        formStatus.textContent = "네트워크 연결을 확인한 뒤 다시 시도해 주세요.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "조용히 가능 여부만 여쭤보기";
+      }
+    });
   </script>
 </body>
 </html>
