@@ -47,7 +47,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { width: 100%; background-color: var(--bg-dark); -webkit-text-size-adjust: 100%; }
+    html { width: 100%; background-color: var(--bg-dark); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
     body {
       width: 100%;
@@ -101,6 +101,7 @@
     .float-text { font-family: var(--font-serif); font-size: clamp(19.5px, 5.2vw, 25px); line-height: 1.85; word-break: keep-all; }
     .float-text .accent { color: #ffdbb8; font-weight: 600; }
     .float-text .small-gap { margin-top: 22px; }
+    .float-text .large-gap { margin-top: 48px; }
     .dialogue-quote { font-family: var(--font-serif); font-size: clamp(22px, 5.8vw, 27px); font-weight: 600; color: #ffe3c4; line-height: 1.65; margin-bottom: 20px; word-break: keep-all; }
     .scroll-hint { font-size: 13px; color: rgba(255,255,255,0.82); animation: floatUpDown 2.2s ease-in-out infinite; }
     @keyframes floatUpDown { 0%,100% { transform: translate3d(0,0,0); opacity: 0.6; } 50% { transform: translate3d(0,8px,0); opacity: 1; } }
@@ -117,7 +118,7 @@
     .cta-header h2 { font-family: var(--font-serif); font-size: 23.5px; line-height: 1.54; color: var(--point-navy); margin-bottom: 10px; word-break: keep-all; }
     .cta-header p { font-size: 14.5px; line-height: 1.68; color: #545e6a; word-break: keep-all; }
 
-    .form-card { background: #ffffff; border-radius: 22px; padding: 28px 22px; box-shadow: 0 14px 36px rgba(20,34,56,0.08); margin-bottom: 20px; }
+    .form-card { background: #ffffff; border-radius: 22px; padding: 28px 22px; box-shadow: 0 14px 36px rgba(20,34,56,0.08); margin-bottom: 28px; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 14px; font-weight: 600; color: #243042; margin-bottom: 8px; }
     .form-group input, .form-group select {
@@ -128,11 +129,20 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      margin: 4px 0 14px;
+      margin: 4px 0 10px;
       font-size: 12.5px;
       line-height: 1.5;
       color: #4f5866;
       cursor: pointer;
+    }
+    .agree-row.kakao-row {
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      background: #fff9db;
+      border: 1px solid #f0e19c;
+      border-radius: 10px;
+      color: #3c3313;
+      font-weight: 600;
     }
     .agree-row input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--point-orange); flex-shrink: 0; }
     .submit-btn {
@@ -143,17 +153,18 @@
     .form-status { margin-top: 12px; font-size: 13px; font-weight: 600; text-align: center; min-height: 18px; }
     .privacy-note { margin-top: 12px; text-align: center; font-size: 12.5px; line-height: 1.55; color: #6b7482; }
 
-    .trust-card { background: #ffffff; border: 1px solid #e4ded4; border-radius: 18px; padding: 18px 16px; margin-bottom: 14px; }
-    .trust-head { margin-bottom: 10px; }
-    .trust-head strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--point-navy); margin-bottom: 4px; }
-    .trust-head p { font-size: 12.5px; color: #5b6470; line-height: 1.5; }
-    .capture-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #5b6470; background: #f1eee9; border: 1px solid #dfd8cd; border-radius: 6px; padding: 3px 8px; margin-bottom: 10px; }
-    .trust-stack { display: flex; flex-direction: column; gap: 14px; }
-    .trust-item { display: flex; flex-direction: column; gap: 8px; }
-    .trust-shot { width: 100%; border-radius: 10px; overflow: hidden; border: 2px dashed #d5cec2; background: #faf9f7; padding: 4px; pointer-events: none; user-select: none; }
+    /* 당근 캡처 카드 여백 확대 */
+    .trust-card { background: #ffffff; border: 1px solid #e4ded4; border-radius: 20px; padding: 26px 20px; margin-bottom: 24px; }
+    .trust-head { margin-bottom: 16px; }
+    .trust-head strong { display: block; font-family: var(--font-serif); font-size: 16px; color: var(--point-navy); margin-bottom: 6px; }
+    .trust-head p { font-size: 13px; color: #5b6470; line-height: 1.6; }
+    .capture-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #5b6470; background: #f1eee9; border: 1px solid #dfd8cd; border-radius: 6px; padding: 4px 10px; margin-bottom: 16px; }
+    .trust-stack { display: flex; flex-direction: column; gap: 24px; }
+    .trust-item { display: flex; flex-direction: column; gap: 12px; }
+    .trust-shot { width: 100%; border-radius: 12px; overflow: hidden; border: 2px dashed #d5cec2; background: #faf9f7; padding: 6px; pointer-events: none; user-select: none; }
     .trust-shot img { display: block; width: 100%; height: auto; border-radius: 7px; opacity: 0.96; }
-    .capture-note { font-size: 11.5px; color: #8a929d; text-align: center; margin-top: 2px; }
-    .trust-meaning { font-size: 13px; line-height: 1.55; color: #2f3844; background: #faf8f5; border-left: 3px solid var(--point-orange); padding: 9px 12px; border-radius: 0 10px 10px 0; word-break: keep-all; }
+    .capture-note { font-size: 11.5px; color: #8a929d; text-align: center; margin-top: 16px; }
+    .trust-meaning { font-size: 13.5px; line-height: 1.65; color: #2f3844; background: #faf8f5; border-left: 3px solid var(--point-orange); padding: 12px 14px; border-radius: 0 10px 10px 0; word-break: keep-all; }
     .trust-meaning strong { color: var(--point-navy); }
 
     .accordion-container { margin-top: 12px; border: 1px solid #e1dbd2; border-radius: 16px; overflow: hidden; background: #ffffff; }
@@ -170,6 +181,23 @@
     .feature-card { background: rgba(255,255,255,0.9); border: 1px solid rgba(224,109,59,0.22); border-radius: 12px; padding: 11px 13px; }
     .feature-card h4 { font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin-bottom: 3px; }
     .feature-card p { font-size: 12.5px; color: #545e6a; line-height: 1.48; }
+
+    /* 히든박스 바로 아래 보조 문의 버튼 */
+    .bottom-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 54px;
+      margin-top: 16px;
+      border-radius: 14px;
+      background: var(--point-orange);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(224, 109, 59, 0.22);
+    }
 
     .footer-brand { text-align: center; margin-top: 32px; font-size: 12.5px; line-height: 1.7; color: #7c8491; }
     .footer-brand strong { color: var(--point-navy); font-size: 14px; }
@@ -192,7 +220,15 @@
         <div class="scroll-hint">천천히 아래로 내려보세요 ↓</div>
       </div>
       <div class="step"><div class="float-text disperse-target"><span class="line">처음엔 정말 잠깐일 줄 알았어요.</span><span class="line">이번 달만 넘기면 괜찮겠지,</span><span class="line">조금만 버티면 되겠지.</span></div></div>
-      <div class="step"><div class="float-text disperse-target"><span class="line accent">보험대출, 현금서비스, 카드 돌려막기…</span><span class="line small-gap">저축은행까지 손대고 나서야 알았죠.</span><span class="line">아, 이건 내가 막을수록</span><span class="line">더 깊어지는구나.</span></div></div>
+      <div class="step">
+        <div class="float-text disperse-target">
+          <span class="line accent">보험대출, 현금서비스</span>
+          <span class="line accent">카드 돌려막기…</span>
+          <span class="line small-gap">저축은행까지 손대고 나서야 알았죠.</span>
+          <span class="line">아, 이건 내가 막을수록</span>
+          <span class="line">더 깊어지는구나.</span>
+        </div>
+      </div>
       <div class="step"><div class="float-text disperse-target"><span class="line">그때는 그냥</span><span class="line">하루가 온통 빚 생각뿐이었습니다.</span></div></div>
     </div>
   </section>
@@ -229,7 +265,14 @@
       <div class="bg-overlay overlay-scene3"></div>
     </div>
     <div class="story-track">
-      <div class="step"><div class="float-text disperse-target"><span class="line">반신반의하면서 눌렀던 상담 버튼 하나.</span><span class="line small-gap">신청 후 시간이 흘러</span><span class="line accent">인가를 받은 지 한 달이 된 지금.</span></div></div>
+      <div class="step">
+        <div class="float-text disperse-target">
+          <span class="line">반신반의하면서 눌렀던</span>
+          <span class="line">상담 버튼 하나.</span>
+          <span class="line small-gap">신청 후 시간이 흘러</span>
+          <span class="line accent">인가를 받은 지 한 달이 된 지금.</span>
+        </div>
+      </div>
       <div class="step"><div class="float-text disperse-target"><span class="line accent">변제 일정은 이어지지만,</span><span class="line small-gap">모르는 번호에 밤새 떨던 시간은 끝났어요.</span><span class="line">오늘 저녁엔 뭐 해 먹을지 고민하는</span><span class="line">그 평범한 하루로 돌아왔습니다.</span></div></div>
       <div class="step">
         <div class="float-text disperse-target">
@@ -238,7 +281,7 @@
           <span class="line small-gap">변호사 사무실이며 법원이며</span>
           <span class="line">가야 한다는 두려움에 망설였던 시간들이</span>
           <span class="line accent small-gap">무색할 만큼 아무것도 아니였어요.</span>
-          <span class="line small-gap">참 왜 그랬는지….</span>
+          <span class="line large-gap">그땐.. 참 왜 그랬는지…</span>
         </div>
       </div>
     </div>
@@ -284,6 +327,11 @@
           <label class="agree-row">
             <input type="checkbox" id="privacyAgree" name="privacyAgree" value="동의" required />
             <span>[필수] 상담 안내를 위한 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+
+          <label class="agree-row kakao-row">
+            <input type="checkbox" id="kakaoPrefer" name="kakaoPrefer" value="카카오톡으로 먼저 문의 희망" />
+            <span>카카오톡으로 먼저 문의하기 (전화 대신 카톡 안내 희망)</span>
           </label>
 
           <button type="submit" id="submitBtn" class="submit-btn">조용히 가능 여부만 여쭤보기</button>
@@ -354,6 +402,8 @@
           </div>
         </div>
       </div>
+
+      <a href="#consult-form" class="bottom-cta-btn">조용히 가능 여부만 여쭤보기</a>
 
       <div class="footer-brand">
         <strong>이룸법률사무소</strong> · 대표변호사 장혜승 · <a href="tel:1533-0560" class="phone-track-link">1533-0560</a><br />
@@ -482,12 +532,17 @@
     const leadForm = document.getElementById("eroomLeadForm");
     const submitBtn = document.getElementById("submitBtn");
     const formStatus = document.getElementById("formStatus");
+    const kakaoPrefer = document.getElementById("kakaoPrefer");
 
     leadForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
       submitBtn.textContent = "조용히 접수 중...";
       formStatus.textContent = "";
+
+      const channelMsg = kakaoPrefer && kakaoPrefer.checked
+        ? "카카오톡으로 먼저 조용히 안내드리겠습니다."
+        : "담당자가 비밀리에 연락드리겠습니다.";
 
       try {
         const res = await fetch(leadForm.getAttribute("action"), {
@@ -498,7 +553,7 @@
         if (res.ok) {
           trackMetaEvent("Lead", { content_name: "현선영_개인회생_상담신청", content_category: "개인회생_DB전환" });
           formStatus.style.color = "#15803d";
-          formStatus.textContent = "접수되었습니다. 담당자가 비밀리에 연락드리겠습니다.";
+          formStatus.textContent = `접수되었습니다. ${channelMsg}`;
           leadForm.reset();
         } else {
           formStatus.style.color = "#dc2626";
