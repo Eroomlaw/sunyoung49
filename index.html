@@ -180,27 +180,28 @@
     .form-status { margin-top: 12px; font-size: 13px; font-weight: 600; text-align: center; min-height: 18px; }
     .privacy-note { margin-top: 12px; text-align: center; font-size: 12.5px; line-height: 1.55; color: #6b7482; }
 
-    /* 당근 캡처 카드 여백 확대 */
-    .trust-card { background: #ffffff; border: 1px solid #e4ded4; border-radius: 20px; padding: 26px 20px; margin-bottom: 24px; }
-    .trust-head { margin-bottom: 16px; }
-    .trust-head strong { display: block; font-family: var(--font-serif); font-size: 16px; color: var(--point-navy); margin-bottom: 6px; }
-    .trust-head p { font-size: 13px; color: #5b6470; line-height: 1.6; }
-    .capture-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #5b6470; background: #f1eee9; border: 1px solid #dfd8cd; border-radius: 6px; padding: 4px 10px; margin-bottom: 16px; }
-    .trust-stack { display: flex; flex-direction: column; gap: 24px; }
-    .trust-item { display: flex; flex-direction: column; gap: 12px; }
-    .trust-shot { width: 100%; border-radius: 12px; overflow: hidden; border: 2px dashed #d5cec2; background: #faf9f7; padding: 6px; pointer-events: none; user-select: none; }
+    /* 히든박스 내부 당근 캡처 카드 */
+    .trust-card { background: rgba(255,255,255,0.94); border: 1px solid #e4ded4; border-radius: 16px; padding: 20px 16px; margin-top: 18px; }
+    .trust-head { margin-bottom: 12px; }
+    .trust-head strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--point-navy); margin-bottom: 4px; }
+    .trust-head p { font-size: 12.5px; color: #5b6470; line-height: 1.55; }
+    .capture-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #5b6470; background: #f1eee9; border: 1px solid #dfd8cd; border-radius: 6px; padding: 3px 9px; margin-bottom: 14px; }
+    .trust-stack { display: flex; flex-direction: column; gap: 20px; }
+    .trust-item { display: flex; flex-direction: column; gap: 10px; }
+    .trust-shot { width: 100%; border-radius: 12px; overflow: hidden; border: 2px dashed #d5cec2; background: #faf9f7; padding: 5px; pointer-events: none; user-select: none; }
     .trust-shot img { display: block; width: 100%; height: auto; border-radius: 7px; opacity: 0.96; }
-    .capture-note { font-size: 11.5px; color: #8a929d; text-align: center; margin-top: 16px; }
-    .trust-meaning { font-size: 13.5px; line-height: 1.65; color: #2f3844; background: #faf8f5; border-left: 3px solid var(--point-orange); padding: 12px 14px; border-radius: 0 10px 10px 0; word-break: keep-all; }
+    .capture-note { font-size: 11.5px; color: #8a929d; text-align: center; margin-top: 14px; }
+    .trust-meaning { font-size: 13px; line-height: 1.62; color: #2f3844; background: #faf8f5; border-left: 3px solid var(--point-orange); padding: 10px 12px; border-radius: 0 10px 10px 0; word-break: keep-all; }
     .trust-meaning strong { color: var(--point-navy); }
 
     .accordion-container { margin-top: 12px; border: 1px solid #e1dbd2; border-radius: 16px; overflow: hidden; background: #ffffff; }
     .accordion-trigger { width: 100%; padding: 16px 20px; background: #ffffff; border: none; font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--point-navy); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    .accordion-inner { position: relative; padding: 18px 20px 22px; background-color: #f9f7f3; overflow: hidden; }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    .accordion-inner { position: relative; padding: 18px 18px 24px; background-color: #f9f7f3; overflow: hidden; }
     .accordion-inner-bg { position: absolute; inset: 0; background-image: url('./4.webp'); background-size: 160px auto; background-repeat: repeat; background-position: top left; opacity: 0.22; pointer-events: none; z-index: 1; }
     .accordion-body { position: relative; z-index: 2; }
-    .section-mini-title { font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin-bottom: 10px; }
+    .section-mini-title { font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin: 18px 0 10px; }
+    .section-mini-title:first-child { margin-top: 0; }
     .office-meta { background: rgba(255,255,255,0.88); border: 1px solid rgba(20,34,56,0.09); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 12.8px; line-height: 1.65; color: #2f3844; }
     .office-meta div + div { margin-top: 4px; }
     .office-meta a { color: var(--point-navy); text-decoration: none; font-weight: 700; }
@@ -374,29 +375,6 @@
         </form>
       </div>
 
-      <div class="trust-card">
-        <div class="trust-head">
-          <strong>거제동 지역 주민이 먼저 확인한 곳</strong>
-          <p>오랜 밀착 대응으로 쌓아온 사업자인증·단골·후기 기록입니다.</p>
-        </div>
-        <span class="capture-badge">당근 비즈프로필 화면 캡처본</span>
-        <div class="trust-stack">
-          <div class="trust-item">
-            <div class="trust-shot"><img src="당근1.jpg" alt="이룸법률사무소 당근 사업자인증 및 단골 1,039명 캡처" /></div>
-            <p class="trust-meaning">
-              법률 서비스에서 <strong>당근 단골 1,039명</strong>은 정말 보기 드문 숫자입니다. 동네 이웃들이 꾸준히 믿고 찾았다는 확실한 증거입니다.
-            </p>
-          </div>
-          <div class="trust-item">
-            <div class="trust-shot"><img src="당근2.jpg" alt="이룸법률사무소 당근 후기 92건 별점 4.7 캡처" /></div>
-            <p class="trust-meaning">
-              냉정한 동네 후기 속에서 <strong>92명 참여·별점 4.7점</strong>을 지켜낸 기록! 한두 번의 우연이 아니라, 끝까지 책임진 실력만이 만들 수 있는 점수입니다.
-            </p>
-          </div>
-        </div>
-        <p class="capture-note">* 위 이미지는 실제 당근 화면을 캡처한 자료로, 클릭되지 않습니다.</p>
-      </div>
-
       <div class="accordion-container" id="infoAccordion">
         <button type="button" class="accordion-trigger" onclick="toggleAccordion()">
           <span>이룸법률사무소가 궁금하시면 클릭</span>
@@ -427,6 +405,29 @@
                   <h4>수임료 분납 진행</h4>
                   <p>채무로 힘든 의뢰인의 사정을 고려해 수임료는 분납으로 진행합니다.</p>
                 </div>
+              </div>
+
+              <div class="trust-card">
+                <div class="trust-head">
+                  <strong>거제동 지역 주민이 먼저 확인한 곳</strong>
+                  <p>오랜 밀착 대응으로 쌓아온 사업자인증·단골·후기 기록입니다.</p>
+                </div>
+                <span class="capture-badge">당근 비즈프로필 화면 캡처본</span>
+                <div class="trust-stack">
+                  <div class="trust-item">
+                    <div class="trust-shot"><img src="당근1.jpg" alt="이룸법률사무소 당근 사업자인증 및 단골 1,039명 캡처" /></div>
+                    <p class="trust-meaning">
+                      법률 서비스에서 <strong>당근 단골 1,039명</strong>은 정말 보기 드문 숫자입니다. 동네 이웃들이 꾸준히 믿고 찾았다는 확실한 증거입니다.
+                    </p>
+                  </div>
+                  <div class="trust-item">
+                    <div class="trust-shot"><img src="당근2.jpg" alt="이룸법률사무소 당근 후기 92건 별점 4.7 캡처" /></div>
+                    <p class="trust-meaning">
+                      냉정한 동네 후기 속에서 <strong>92명 참여·별점 4.7점</strong>을 지켜낸 기록! 한두 번의 우연이 아니라, 끝까지 책임진 실력만이 만들 수 있는 점수입니다.
+                    </p>
+                  </div>
+                </div>
+                <p class="capture-note">* 위 이미지는 실제 당근 화면을 캡처한 자료로, 클릭되지 않습니다.</p>
               </div>
             </div>
           </div>
@@ -525,6 +526,7 @@
         lastWidth = window.innerWidth;
         lockStableViewportHeight();
         updateSandDisperse();
+        syncAccordionHeight();
       }
     }, { passive: true });
 
@@ -566,6 +568,14 @@
     }, { passive: true });
     updateSandDisperse();
 
+    function syncAccordionHeight() {
+      const container = document.getElementById("infoAccordion");
+      const content = document.getElementById("accordionContent");
+      if (container && content && container.classList.contains("active")) {
+        content.style.maxHeight = (content.scrollHeight + 240) + "px";
+      }
+    }
+
     function toggleAccordion() {
       const container = document.getElementById("infoAccordion");
       const content = document.getElementById("accordionContent");
@@ -575,9 +585,13 @@
         content.style.maxHeight = "0px";
       } else {
         container.classList.add("active");
-        content.style.maxHeight = (content.scrollHeight + 160) + "px";
+        content.style.maxHeight = (content.scrollHeight + 240) + "px";
       }
     }
+
+    document.querySelectorAll("#infoAccordion img").forEach((img) => {
+      img.addEventListener("load", syncAccordionHeight);
+    });
 
     // 전화번호 자동 하이픈 & Formspree 비동기 전송
     const phoneInput = document.getElementById("phone");
