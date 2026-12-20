@@ -61,6 +61,8 @@
       --point-navy: #142238;
       --bg-dark: #0b0d12;
       --stable-vh: 100svh;
+      --paper-bg: #f8f6f2;
+      --paper-line: #e2dbd0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -223,35 +225,229 @@
     .form-status { margin-top: 12px; font-size: 13px; font-weight: 600; text-align: center; min-height: 18px; }
     .privacy-note { margin-top: 12px; text-align: center; font-size: 12.5px; line-height: 1.55; color: #6b7482; }
 
-    /* 히든박스 내부 당근 캡처 카드 */
-    .trust-card { background: rgba(255,255,255,0.94); border: 1px solid #e4ded4; border-radius: 16px; padding: 20px 16px; margin-top: 18px; }
-    .trust-head { margin-bottom: 12px; }
-    .trust-head strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--point-navy); margin-bottom: 4px; }
-    .trust-head p { font-size: 12.5px; color: #5b6470; line-height: 1.55; }
-    .capture-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #5b6470; background: #f1eee9; border: 1px solid #dfd8cd; border-radius: 6px; padding: 3px 9px; margin-bottom: 14px; }
-    .trust-stack { display: flex; flex-direction: column; gap: 20px; }
-    .trust-item { display: flex; flex-direction: column; gap: 10px; }
-    .trust-shot { width: 100%; border-radius: 12px; overflow: hidden; border: 2px dashed #d5cec2; background: #faf9f7; padding: 5px; pointer-events: none; user-select: none; }
-    .trust-shot img { display: block; width: 100%; height: auto; border-radius: 7px; opacity: 0.96; }
-    .capture-note { font-size: 11.5px; color: #8a929d; text-align: center; margin-top: 14px; }
-    .trust-meaning { font-size: 13px; line-height: 1.62; color: #2f3844; background: #faf8f5; border-left: 3px solid var(--point-orange); padding: 10px 12px; border-radius: 0 10px 10px 0; word-break: keep-all; }
-    .trust-meaning strong { color: var(--point-navy); }
+    /* 히든 박스(아코디언): 한지 편지형 최종본 */
+    .accordion-container {
+      margin-top: 12px;
+      border: 1px solid #dfd8cd;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper-bg);
+      box-shadow: 0 10px 28px rgba(20, 34, 56, 0.06);
+    }
 
-    .accordion-container { margin-top: 12px; border: 1px solid #e1dbd2; border-radius: 16px; overflow: hidden; background: #ffffff; }
-    .accordion-trigger { width: 100%; padding: 16px 20px; background: #ffffff; border: none; font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--point-navy); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
-    .accordion-inner { position: relative; padding: 18px 18px 24px; background-color: #f9f7f3; overflow: hidden; }
-    .accordion-inner-bg { position: absolute; inset: 0; background-image: url('./4.webp'); background-size: 160px auto; background-repeat: repeat; background-position: top left; opacity: 0.22; pointer-events: none; z-index: 1; }
-    .accordion-body { position: relative; z-index: 2; }
-    .section-mini-title { font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin: 18px 0 10px; }
-    .section-mini-title:first-child { margin-top: 0; }
-    .office-meta { background: rgba(255,255,255,0.88); border: 1px solid rgba(20,34,56,0.09); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 12.8px; line-height: 1.65; color: #2f3844; }
-    .office-meta div + div { margin-top: 4px; }
-    .office-meta a { color: var(--point-navy); text-decoration: none; font-weight: 700; }
-    .feature-grid { display: flex; flex-direction: column; gap: 8px; }
-    .feature-card { background: rgba(255,255,255,0.9); border: 1px solid rgba(224,109,59,0.22); border-radius: 12px; padding: 11px 13px; }
-    .feature-card h4 { font-size: 13.5px; font-weight: 700; color: var(--point-navy); margin-bottom: 3px; }
-    .feature-card p { font-size: 12.5px; color: #545e6a; line-height: 1.48; }
+    .accordion-trigger {
+      width: 100%;
+      padding: 16px 20px;
+      background: #ffffff;
+      border: none;
+      border-bottom: 1px solid var(--paper-line);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--point-navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .icon-arrow {
+      font-size: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-container.active .icon-arrow {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease;
+    }
+
+    .accordion-inner {
+      padding: 26px 22px 28px;
+      background: var(--paper-bg);
+    }
+
+    .letter-head {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .lawyer-avatar {
+      width: 72px;
+      height: 86px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #d7cfc2;
+      background: #e9e4dc;
+    }
+
+    .lawyer-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 20%;
+      display: block;
+    }
+
+    .letter-intro .eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7c6f60;
+      margin-bottom: 4px;
+    }
+
+    .letter-intro h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--point-navy);
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+
+    .letter-intro .sub {
+      font-size: 13px;
+      color: #4a5360;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .letter-intro .record {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--point-navy);
+    }
+
+    .section-title {
+      margin-top: 22px;
+      margin-bottom: 12px;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--point-navy);
+      letter-spacing: 0.02em;
+    }
+
+    .vow-list {
+      border-top: 1px solid var(--paper-line);
+    }
+
+    .vow-item {
+      padding: 16px 2px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .vow-order {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--point-orange);
+      margin-bottom: 5px;
+    }
+
+    .vow-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--point-navy);
+      line-height: 1.5;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .vow-note {
+      font-size: 13px;
+      color: #4a5360;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .practice-item {
+      padding: 12px 12px;
+      border-top: 2px solid var(--paper-line);
+      border-bottom: 1px solid var(--paper-line);
+      background: rgba(255, 255, 255, 0.52);
+    }
+
+    .practice-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--point-navy);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .practice-item strong::before {
+      content: "· ";
+      color: var(--point-orange);
+      font-weight: 800;
+    }
+
+    .practice-item p {
+      font-size: 12px;
+      color: #4a5360;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .letter-closing {
+      margin-top: 26px;
+      padding: 22px 12px;
+      text-align: center;
+      border-top: 1px solid var(--paper-line);
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .letter-closing .label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7c6f60;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .letter-closing p {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--point-navy);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .letter-meta {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12.2px;
+      color: #656e7a;
+      line-height: 1.65;
+    }
+
+    .letter-meta a {
+      color: var(--point-navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
 
     /* 히든박스 내부 가장 하단 보조 문의 버튼 */
     .bottom-cta-btn {
@@ -447,56 +643,69 @@
           </button>
           <div class="accordion-content" id="accordionContent">
             <div class="accordion-inner">
-              <div class="accordion-inner-bg" aria-hidden="true"></div>
-              <div class="accordion-body">
-                <div class="office-meta">
-                  <div><strong>위치:</strong> 거제동 법원 바로 앞</div>
-                  <div><strong>대표:</strong> 장혜승 대표변호사</div>
-                  <div><strong>연락처:</strong> <a href="tel:1533-0560" class="phone-track-link">1533-0560</a> (비공개 상담 접수)</div>
-                  <div><strong>실적:</strong> 법원 앞 10년 이상 운영 · 누적 회생 진행 1,100건 이상</div>
+              <div class="letter-head">
+                <div class="lawyer-avatar">
+                  <img src="장변.jpg" alt="이룸법률사무소 장혜승 대표변호사" />
                 </div>
-
-                <p class="section-mini-title">이룸만의 특화 서비스</p>
-                <div class="feature-grid">
-                  <div class="feature-card">
-                    <h4>채권자 연락 대신 응대</h4>
-                    <p>채권자 독촉 연락은 사무실로 돌려 대신 받아드립니다.</p>
-                  </div>
-                  <div class="feature-card">
-                    <h4>법원 앞 직접 접수·진행</h4>
-                    <p>우편 접수로 며칠~몇 주 밀리는 지연을 줄이려 법원 앞에서 직접 진행합니다.</p>
-                  </div>
-                  <div class="feature-card">
-                    <h4>수임료 분납 진행</h4>
-                    <p>채무로 힘든 의뢰인의 사정을 고려해 수임료는 분납으로 진행합니다.</p>
-                  </div>
+                <div class="letter-intro">
+                  <div class="eyebrow">이룸법률사무소 · 대표변호사 장혜승</div>
+                  <h3>이룸은 이래요.</h3>
+                  <p class="sub">거제리 법원 근처에서 10년 넘게 자리하고 있어요.</p>
+                  <p class="record">누적 개인회생 인가 1,200건 이상</p>
                 </div>
-
-                <div class="trust-card">
-                  <div class="trust-head">
-                    <strong>거제동 지역 주민이 먼저 확인한 곳</strong>
-                    <p>오랜 밀착 대응으로 쌓아온 사업자인증·단골·후기 기록입니다.</p>
-                  </div>
-                  <span class="capture-badge">당근 비즈프로필 화면 캡처본</span>
-                  <div class="trust-stack">
-                    <div class="trust-item">
-                      <div class="trust-shot"><img src="당근1.jpg" alt="이룸법률사무소 당근 사업자인증 및 단골 1,039명 캡처" /></div>
-                      <p class="trust-meaning">
-                        법률 서비스에서 <strong>당근 단골 1,039명</strong>은 정말 보기 드문 숫자입니다. 동네 이웃들이 꾸준히 믿고 찾았다는 확실한 증거입니다.
-                      </p>
-                    </div>
-                    <div class="trust-item">
-                      <div class="trust-shot"><img src="당근2.jpg" alt="이룸법률사무소 당근 후기 92건 별점 4.7 캡처" /></div>
-                      <p class="trust-meaning">
-                        냉정한 동네 후기 속에서 <strong>92명 참여·별점 4.7점</strong>을 지켜낸 기록! 한두 번의 우연이 아니라, 끝까지 책임진 실력만이 만들 수 있는 점수입니다.
-                      </p>
-                    </div>
-                  </div>
-                  <p class="capture-note">* 위 이미지는 실제 당근 화면을 캡처한 자료로, 클릭되지 않습니다.</p>
-                </div>
-
-                <a href="#consult-form" class="bottom-cta-btn">조용히 가능 여부만 문의하기</a>
               </div>
+
+              <div class="section-title">이룸의 다짐</div>
+              <div class="vow-list">
+                <div class="vow-item">
+                  <div class="vow-order">첫째</div>
+                  <div class="vow-title">이룸은 과대·과장 광고를 하지 않아요.</div>
+                  <p class="vow-note">무조건 된다고 장담하기보다, 지금 조건에서 가능한 길과 예상 변제 구조를 첫 상담에서 솔직하게 짚어드립니다.</p>
+                </div>
+
+                <div class="vow-item">
+                  <div class="vow-order">둘째</div>
+                  <div class="vow-title">이룸은 의뢰인을 포기하지 않아요.</div>
+                  <p class="vow-note">다른 곳에서 기각되어 막막했던 회생 건도 서류와 소명 구조를 다시 세워 인가 결정으로 이끈 경험이 있습니다.</p>
+                </div>
+
+                <div class="vow-item">
+                  <div class="vow-order">셋째</div>
+                  <div class="vow-title">이룸은 법조윤리선서를 잊지 않고 초심으로 한 사람 한 사람을 생각해요.</div>
+                  <p class="vow-note">대표변호사와 회생 전담 라인이 사건을 나누지 않고, 내일 가족 곁으로 돌아갈 의뢰인의 일상을 기준으로 끝까지 함께합니다.</p>
+                </div>
+              </div>
+
+              <div class="section-title">이룸의 실무 배려</div>
+              <div class="practice-grid">
+                <div class="practice-item">
+                  <strong>독촉 전화 대리 수신</strong>
+                  <p>원하시면 채권자 연락을 사무실로 돌려 대신 응대합니다.</p>
+                </div>
+                <div class="practice-item">
+                  <strong>서류 발급 대행</strong>
+                  <p>바쁜 의뢰인을 대신해 필요한 서류 준비를 돕습니다.</p>
+                </div>
+                <div class="practice-item">
+                  <strong>무방문 사건 진행</strong>
+                  <p>별도 방문 없이 비대면으로 전 과정을 진행합니다.</p>
+                </div>
+                <div class="practice-item">
+                  <strong>수임료 분납 진행</strong>
+                  <p>초기 부담을 줄일 수 있도록 여건에 맞춰 분납합니다.</p>
+                </div>
+              </div>
+
+              <div class="letter-closing">
+                <div class="label">마지막 결론은 단 하나</div>
+                <p>개인회생 인가로 보답하겠습니다.</p>
+              </div>
+
+              <div class="letter-meta">
+                부산 연제구 거제동 법원 앞 · <a href="tel:1533-0560" class="phone-track-link">1533-0560</a> (비공개 상담)
+              </div>
+
+              <a href="#consult-form" class="bottom-cta-btn">조용히 가능 여부만 문의하기</a>
             </div>
           </div>
         </div>
@@ -774,3 +983,4 @@
   </script>
 </body>
 </html>
+```[cite: 13]
